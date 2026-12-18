@@ -1,0 +1,4 @@
+# Secrets. The Deploy to Cloudflare page asks for each name listed here.
+# For local development copy this file to .dev.vars; lines added there
+# (for example SITE_URL=http://localhost:4100/examples/) override wrangler.toml.
+GEMINI_API_KEY=

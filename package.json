@@ -1,0 +1,39 @@
+{
+  "name": "termfolio-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend of termfolio: answers questions about a site from its llms.txt.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "start": "node src/node.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "GEMINI_API_KEY": {
+        "description": "Your Gemini API key, from [Google AI Studio](https://aistudio.google.com/apikey). Set a spending cap there."
+      },
+      "SITE_URL": {
+        "description": "Address of your site, e.g. `https://alice.github.io`. The agent answers from its `llms.txt`, or from the home page if there is none."
+      },
+      "GITHUB_USER": {
+        "description": "Your GitHub account name. Lets the agent look up your public repositories. Optional."
+      },
+      "MODEL": {
+        "description": "Gemini model that answers. The default is fast and cheap."
+      }
+    }
+  }
+}

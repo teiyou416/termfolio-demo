@@ -1,0 +1,23 @@
+name = "termfolio-demo"
+main = "src/worker.ts"
+compatibility_date = "2026-01-01"
+
+# Non-secret settings. The API key is a secret: the Deploy to Cloudflare page asks
+# for it, or run `npx wrangler secret put GEMINI_API_KEY`.
+[vars]
+# Address of your site, e.g. https://alice.github.io or https://alice.github.io/blog.
+# The agent reads llms.txt from there (or the home page, if there is none), and
+# only pages of this site may call it.
+SITE_URL = "https://teiyou416.github.io"
+# Your GitHub account: lets the agent look up your public repositories. Leave empty to switch that off.
+GITHUB_USER = "teiyou416"
+MODEL = "gemini-flash-lite-latest"
+
+# Questions per visitor IP per minute, counted across all instances of the Worker.
+[[ratelimits]]
+name = "CLIENT_RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+[observability]
+enabled = true
